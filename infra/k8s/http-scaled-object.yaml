@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: agitated-aryan-71a1736f0f-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-west-2-backstractelb-3dfbd2-coll-cc0b8f33c9ec4e8e9385d7cd6532189c/ # e.g. /infallible-naveen-... agitated-aryan-71a1736f0f/
+  scaleTargetRef:
+    name: agitated-aryan-71a1736f0f-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: agitated-aryan-71a1736f0f-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
